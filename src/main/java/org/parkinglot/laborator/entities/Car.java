@@ -28,6 +28,14 @@ public class Car {
         this.owner = owner;
     }
 
+    public void setLicensePlate(String licensePlate) {
+        this.licensePlate = licensePlate;
+    }
+
+    public void setParkingSpot(String parkingSpot) {
+        this.parkingSpot = parkingSpot;
+    }
+
     public Long getId() {
         return id;
     }

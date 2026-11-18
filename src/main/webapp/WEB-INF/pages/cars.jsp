@@ -4,20 +4,36 @@
 
 <t:pageTemplate pageTitle="Cars">
     <h1>Cars</h1>
-    <div class="container text-center">
-        <c:forEach var="car" items="${cars}">
-            <div class="row">
-                <div class="col">
-                        ${car.licensePlate}
+
+    <form method="POST" action="${pageContext.request.contextPath}/Cars"><a
+            href="${pageContext.request.contextPath}/AddCar"
+            class="btn btn-primary btn-lg"
+    >
+        Add car
+    </a>
+        <button class="btn btn-danger">Delete Cars</button>
+        <div class="container text-center">
+            <c:forEach var="car" items="${cars}">
+                <div class="row">
+                    <div class="col">
+                        <input type="checkbox" name="car_id" value="${car.id}">
+                    </div>
+                    <div class="col">
+                            ${car.licensePlate}
+                    </div>
+                    <div class="col">
+                            ${car.parkingSpot}
+                    </div>
+                    <div class="col">
+                            ${car.ownerName}
+                    </div>
+                    <div class="col">
+                        <a type="button" class="btn btn-secondary"
+                           href="${pageContext.request.contextPath}/EditCar?id=${car.id}">Edit Car</a>
+                    </div>
                 </div>
-                <div class="col">
-                        ${car.parkingSpot}
-                </div>
-                <div class="col">
-                        ${car.ownerName}
-                </div>
-            </div>
-        </c:forEach>
-    </div>
+            </c:forEach>
+        </div>
+    </form>
     <h5 class="p-2">Free parking spots: ${numberOfFreeParkingSpots}</h5>
 </t:pageTemplate>
