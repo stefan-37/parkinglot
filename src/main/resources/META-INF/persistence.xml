@@ -7,6 +7,7 @@
         <jta-data-source>java:app/jdbc/ParkingLot</jta-data-source>
         <class>org.parkinglot.laborator.entities.User</class>
         <class>org.parkinglot.laborator.entities.Car</class>
+        <class>org.parkinglot.laborator.entities.UserGroup</class>
 
         <properties>
 

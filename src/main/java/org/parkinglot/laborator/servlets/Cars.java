@@ -1,5 +1,6 @@
 package org.parkinglot.laborator.servlets;
 
+import jakarta.annotation.security.DeclareRoles;
 import jakarta.inject.Inject;
 import jakarta.servlet.*;
 import jakarta.servlet.http.*;
@@ -13,6 +14,9 @@ import java.util.Arrays;
 import java.util.List;
 
 @WebServlet(name = "Cars", value = "/Cars")
+@DeclareRoles({"READ_CARS", "WRITE_CARS"})
+@ServletSecurity(value = @HttpConstraint(rolesAllowed = {"READ_CARS"}),
+        httpMethodConstraints = {@HttpMethodConstraint(value = "POST", rolesAllowed = {"WRITE_CARS"})})
 public class Cars extends HttpServlet {
 
     @Inject
