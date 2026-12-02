@@ -6,7 +6,9 @@ import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import jakarta.persistence.TypedQuery;
 import org.parkinglot.laborator.common.CarDto;
+import org.parkinglot.laborator.common.CarPhotoDto;
 import org.parkinglot.laborator.entities.Car;
+import org.parkinglot.laborator.entities.CarPhoto;
 import org.parkinglot.laborator.entities.User;
 
 import java.util.Collection;
@@ -80,4 +82,38 @@ public class CarsBean {
             entityManager.remove(car);
         }
     }
+
+    public void addPhotoToCar(Long carId, String fileName, String fileType, byte[] fileContent) {
+        LOG.info("addPhotoToCar");
+        CarPhoto photo = new CarPhoto();
+        photo.setFileName(fileName);
+        photo.setFileType(fileType);
+        photo.setFileContent(fileContent);
+
+        Car car = entityManager.find(Car.class, carId);
+        if (car.getPhoto() != null) {
+            entityManager.remove(car.getPhoto());
+        }
+        car.setPhoto(photo);
+        photo.setCar(car);
+        entityManager.persist(photo);
+    }
+
+    public CarPhotoDto findPhotoByCarId(Integer carId) {
+        List<CarPhoto> photos = entityManager
+                .createQuery("SELECT p FROM CarPhoto p where p.car.id = :id", CarPhoto.class)
+                .setParameter("id", carId)
+                .getResultList();
+        if (photos.isEmpty()) {
+            return null;
+        }
+        CarPhoto photo = photos.get(0); // the first element
+        return new CarPhotoDto(
+                photo.getId(),
+                photo.getFileName(),
+                photo.getFileType(),
+                photo.getFileContent()
+        );
+    }
+
 }
